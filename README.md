@@ -1,1 +1,17 @@
-# avaPadraoProjeto
+# Justificativas
+
+QUESTÃO 1 – Strategy Pattern
+
+A implementação do padrão Strategy foi escolhida para resolver o problema de um sistema financeiro que exige algoritmos de risco intercambiáveis em tempo de execução. O uso desse padrão permite que diferentes algoritmos sejam trocados dinamicamente, sem a necessidade de modificar o código do cliente, garantindo maior flexibilidade e adaptabilidade do sistema. O design segue os princípios SOLID: o SRP é atendido porque cada algoritmo possui uma única responsabilidade; o OCP é respeitado, pois novos algoritmos podem ser adicionados sem alterar os existentes; o LSP é aplicado ao permitir que todos os algoritmos possam substituir a interface comum; e o DIP é seguido ao fazer com que o cliente dependa apenas da abstração AlgoritmoRisco. Com isso, a solução oferece baixo acoplamento, extensibilidade e facilidade de manutenção.
+
+QUESTÃO 2 – Adapter Pattern
+
+Para integrar o sistema atual com um sistema legado cuja interface é incompatível, foi utilizado o padrão Adapter na forma bidirecional. Essa solução permite converter chamadas entre o sistema moderno e o legado, garantindo comunicação transparente entre ambos sem exigir mudanças estruturais no código antigo. O projeto segue os princípios SOLID: o SRP é respeitado ao manter o adapter responsável apenas pela conversão e o mapeador encarregado apenas da conversão de moedas; o OCP possibilita adicionar novas moedas sem modificar o adapter existente; o ISP é aplicado com interfaces específicas para cada contexto; e o DIP é atendido ao fazer com que o cliente dependa da interface moderna, e não de implementações concretas. Como resultado, a integração se torna mais segura, reutilizando o legado e isolando a complexidade inerente à compatibilização entre sistemas.
+
+QUESTÃO 3 – State Pattern
+
+No caso do controle de uma usina nuclear, onde existem diversos estados complexos com transições condicionais, a aplicação do padrão State se mostrou a abordagem mais adequada. Esse padrão permite que cada estado seja responsável por suas próprias transições, garantindo que apenas mudanças válidas ocorram durante a operação da usina. A solução segue fielmente os princípios SOLID: o SRP é cumprido porque cada estado gerencia suas lógicas individuais; o OCP é garantido, já que novos estados podem ser adicionados sem modificar os anteriores; o LSP é aplicado ao permitir que todos os estados substituam a interface definida; e o DIP é respeitado, pois o contexto depende de abstrações e não de implementações concretas. Essa arquitetura torna o sistema mais seguro, evita estados perigosos e facilita a manutenção em um cenário crítico.
+
+QUESTÃO 4 – Chain of Responsibility + Circuit Breaker
+
+Para o sistema de validação de documentos composto por múltiplas regras encadeadas, foi utilizado o conjunto dos padrões Chain of Responsibility e Circuit Breaker. Essa combinação permite organizar as validações em uma cadeia flexível, ao mesmo tempo em que o Circuit Breaker protege o sistema contra falhas sucessivas e possibilita rollback quando necessário. O design está alinhado com os princípios SOLID: o SRP é seguido porque cada validador executa apenas uma regra específica; o OCP permite que novos validadores sejam adicionados sem alterar a cadeia existente; o LSP assegura que todos os validadores possam substituir a interface comum; o ISP mantém interfaces específicas voltadas ao processo de validação; e o DIP garante que a cadeia dependa apenas da abstração Validador. Essa solução aumenta a resiliência, a consistência transacional e a extensibilidade do processo de validação.
